@@ -1,0 +1,433 @@
+
+
+@media (max-width: 600px), (max-width: 1099px) and (max-height: 500px) {
+  .crawl .miniplate:not(:has(.atlas-guide)), .crawl .miniplate > :not(.atlas-guide), .floormap-near .atlas-guide { display: none !important; }
+  html.painted .crawl .miniplate { padding-block: 8px; }
+  html.painted .crawl .miniplate::after { display: none; }   
+  .crawl .miniplate .atlas-guide { border-top: 0; padding-top: 0; margin-top: 0; }
+  
+  
+  .scroll:has(> .crawl.phone) { padding-bottom: 0; }
+  html.painted .scroll > .crawl.phone { padding: 12px 14px 0; }
+  html.painted .crawl.phone .fpvwrap { overflow: clip; }
+  .crawl.phone { --view: 48vh; }
+  .crawl.phone .fpv { position: sticky; top: 0; z-index: 2; height: var(--view); aspect-ratio: auto; }
+  .crawl.phone .alcove-mark { z-index: 2; }
+  .crawl.phone .dpad { position: sticky; top: 0; z-index: 3; box-sizing: border-box; width: 100%; height: var(--view); margin-top: calc(-1 * var(--view));
+    padding: 8px; gap: 8px; grid-template-columns: repeat(3, 56px); grid-auto-rows: 50px; justify-content: space-between; align-content: end; pointer-events: none; touch-action: manipulation; }
+  .crawl.phone .padbtn { min-height: 0; opacity: .8; pointer-events: auto; }
+  .crawl.phone .padbtn.off { opacity: .25; pointer-events: none; }
+  .crawl .crawlbar { position: sticky; bottom: 0; z-index: 6; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; background: #17100a; }
+  .crawl .crawlbar .btn { min-width: 0; padding-inline: 4px; }
+  .crawl .crawlbar .btn:not([data-act="floormap"], [data-act="ov"]) { grid-column: 1 / -1; order: -1; }
+  .crawl .crawlbar .crawl-vitals { display: flex; flex-direction: column; justify-content: center; gap: 4px; margin: 0; padding: 0 4px 0 0; border: 0; }
+  .crawl .crawlbar .crawl-vital { display: flex; align-items: center; gap: 5px; min-height: 0; }
+  .crawl .crawlbar .vital-icon { width: 18px; height: 18px; flex: none; }
+  .crawl .crawlbar :is(.vital-track, .vital-reading > span) { display: none; }
+  .crawl .crawlbar .vital-reading { display: block; white-space: nowrap; }
+  .crawl .crawlbar .vital-reading :is(b, small) { font-size: 16px; line-height: 1; color: #f0dcae; }
+  .crawl .crawlbar .crawl-vital:is(.low, .critical, .out) .vital-reading b { color: #ff9a7a; }
+  @layer pixel {
+    html #app .home-menu-map.home-menu-map .floormap-frame { grid-template-rows: auto auto auto !important; align-content: start; overflow-y: auto; overscroll-behavior: contain; }
+    html #app .home-menu-map .floormap-head { position: sticky; top: -8px; z-index: 5; background: #3c2517; }
+    html #app .home-menu-map .floormap-body { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: none !important; }
+    html #app .home-menu-map .floormap-body::before { display: none; }
+    html #app .home-menu-map .floormap-sheet { height: 46vh; }
+    html #app .floormap-near .miniplate { color: var(--atlas-ink) !important; background: var(--atlas-paper) !important; }
+    html #app .floormap-near .miniplate :is(span, text) { color: var(--atlas-ink) !important; text-shadow: none !important; }
+    html #app .home-menu-map .floormap-sheet svg { width: 100% !important; aspect-ratio: auto !important; overflow: hidden !important; }
+  }
+}
+@media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) {
+  
+  html.painted .scroll > .crawl.phone { padding-top: 8px; }
+  .crawl.phone { --view: calc(100vh - 76px); }
+  .crawl.phone .fpvwrap { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  .crawl.phone :is(.fpv, .dpad) { grid-area: 1 / 1 / 3 / 2; align-self: start; margin-top: 0; }
+  .crawl.phone .crawltl { grid-area: 1 / 2; }
+  .crawl.phone .crawltr { grid-area: 2 / 2; }
+  
+  .crawl.phone .crawlbar { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; }
+  .crawl.phone .crawl-vitals { flex: none; width: auto; }
+  .crawl.phone .crawlbar .btn { flex: 1 1 0; }
+  .crawl.phone .crawlbar .btn:not([data-act="floormap"], [data-act="ov"]) { flex-grow: 2; order: 0; }
+  @layer pixel {
+    html #app .home-menu-map .floormap-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: start; }
+    html #app .home-menu-map .floormap-sheet { height: calc(100vh - 176px); }
+    html #app .floormap-near .miniplate svg { max-height: calc(100vh - 224px); }
+    html #app .home-menu-map .floormap-info { grid-column: 1 / -1; }
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1099px) and (max-height: 500px) {
+  @layer pixel {
+    html.painted #app {
+      
+      &:has(> :is(.top, .combat)) { padding: 4px 8px !important; }
+      & > .top { min-height: 40px !important; padding: 0 0 4px !important; gap: 10px !important; align-items: center !important; }
+      & > .top > .brand { display: none !important; }
+      & > .top > .grow { display: flex !important; align-items: center !important; gap: 12px !important; }
+      & > .top .crumb { margin: 0 !important; }
+      & > .scroll:not(:has(> .crawl)) { padding: 4px 0 0 !important; }
+      
+      .combat { display: grid !important; grid-template: "arena arena arena" minmax(0, 1fr) "say say say" auto "you hand ctrl" auto / 128px minmax(0, 1fr) 100px !important; gap: 2px 6px !important; padding: 4px 6px !important; background-size: 100% 100% !important; }
+      .combat > .arena { grid-area: arena !important; min-height: 0 !important; flex-wrap: nowrap !important; align-items: stretch !important; align-content: stretch !important; gap: 6px !important; padding: 2px 6px !important; overflow: hidden !important; }
+      .combat > .toast { grid-area: say !important; justify-self: center !important; margin: 0 !important; padding: 1px 12px !important; min-height: 0 !important; max-width: 100% !important; font-size: 13px !important; line-height: 1.2 !important; transform: none !important; }
+      .combat > .pstrip { grid-area: you !important; align-self: stretch !important; align-content: start !important; gap: 3px !important; padding: 3px !important; margin: 0 !important; overflow-y: auto !important; height: 150px !important; scrollbar-width: none !important; }
+      .combat > .pstrip .nrg { width: 44px !important; height: 44px !important; min-width: 0 !important; min-height: 0 !important; margin: 0 !important; }
+      .combat > .pstrip .nrgnum { font-size: 22px !important; }
+      .combat > .pstrip .blkbox { width: 40px !important; height: 44px !important; margin: 0 !important; }
+      .combat > .pstrip .pgrow { flex: 1 0 100% !important; min-width: 0 !important; }
+      .combat > .pstrip .sts:empty { display: none !important; }
+      
+      .combat > .hand { grid-area: hand !important; align-self: end !important; justify-content: center !important; gap: 0 !important; margin: 0 !important; padding: 2px 0 0 !important; overflow: visible !important; }
+      .combat > .hand > :nth-child(1) { --i: 0; }
+      .combat > .hand > :nth-last-child(1) { --j: 0; }
+      .combat > .hand > :nth-child(2) { --i: 1; }
+      .combat > .hand > :nth-last-child(2) { --j: 1; }
+      .combat > .hand > :nth-child(3) { --i: 2; }
+      .combat > .hand > :nth-last-child(3) { --j: 2; }
+      .combat > .hand > :nth-child(4) { --i: 3; }
+      .combat > .hand > :nth-last-child(4) { --j: 3; }
+      .combat > .hand > :nth-child(5) { --i: 4; }
+      .combat > .hand > :nth-last-child(5) { --j: 4; }
+      .combat > .hand > :nth-child(6) { --i: 5; }
+      .combat > .hand > :nth-last-child(6) { --j: 5; }
+      .combat > .hand > :nth-child(7) { --i: 6; }
+      .combat > .hand > :nth-last-child(7) { --j: 6; }
+      .combat > .hand > :nth-child(8) { --i: 7; }
+      .combat > .hand > :nth-last-child(8) { --j: 7; }
+      .combat > .hand > :nth-child(9) { --i: 8; }
+      .combat > .hand > :nth-last-child(9) { --j: 8; }
+      .combat > .hand > :nth-child(10) { --i: 9; }
+      .combat > .hand > :nth-last-child(10) { --j: 9; }
+      .combat > .hand > :nth-child(11) { --i: 10; }
+      .combat > .hand > :nth-last-child(11) { --j: 10; }
+      .combat > .hand > :nth-child(12) { --i: 11; }
+      .combat > .hand > :nth-last-child(12) { --j: 11; }
+      .combat > .hand > :nth-child(13) { --i: 12; }
+      .combat > .hand > :nth-last-child(13) { --j: 12; }
+      .combat > .hand > :nth-child(14) { --i: 13; }
+      .combat > .hand > :nth-last-child(14) { --j: 13; }
+      .combat > .hand > .card { --n: calc(var(--i, 0) + var(--j, 0) + 1); --off: calc((var(--i, 0) - var(--j, 0)) / 2); --half: max(1, (var(--n) - 1) / 2); scale: .88 !important; transform-origin: 50% 100% !important; }
+      .combat > .hand > .card + .card { margin-left: min(-16px, (100% - 12px - var(--n) * 98px) / (var(--n) - 1)) !important; }
+      .combat > .hand:not(.chooser) > .card { rotate: calc(var(--off) * min(3deg, 18deg / var(--n))) !important; translate: 0 calc(-11px + 11px * var(--off) * var(--off) / (var(--half) * var(--half))) !important; }
+      .combat > .hand:not(.chooser) > .card.sel { rotate: 0deg !important; z-index: 6 !important; }
+      .combat > .hand.chooser > .card { translate: 0 -9px !important; }
+      .combat > .ctrl { grid-area: ctrl !important; flex-direction: column-reverse !important; align-items: stretch !important; justify-content: flex-start !important; gap: 3px !important; }
+      .combat > .ctrl > .endturn { min-height: 54px !important; padding: 4px !important; }
+      .combat > .ctrl > .piles { display: grid !important; grid-template-columns: 1fr !important; gap: 0 !important; }
+      
+      .arena > .enemy.hassprite { --esz: clamp(40px, calc((100vh - 262px) / var(--mobmax, 1)), 112px) !important; translate: none !important; flex: 0 1 190px !important; width: auto !important; min-width: 0 !important; max-width: none !important; padding: 0 !important; gap: 0 !important; }
+      .arena > .enemy.hassprite.boss { flex-basis: 300px !important; }
+      .arena > .enemy .etag { flex: none !important; flex-direction: row !important; flex-wrap: wrap !important; justify-content: center !important; align-items: center !important; gap: 1px 8px !important; padding: 3px 6px !important; margin: 0 !important; }
+      .arena > .enemy .etag > .intent { width: auto !important; padding: 0 !important; border: 0 !important; }
+      .arena > .enemy .etag > .ename { width: auto !important; font-size: 15px !important; line-height: 1.1 !important; }
+      .arena > .enemy .etag > :is(.ehp, .gearrow, .sts) { flex: 1 0 100% !important; }
+      .arena > .enemy .gearrow { flex-wrap: nowrap !important; gap: 4px !important; justify-content: center !important; padding: 2px 0 0 !important; margin: 0 !important; }
+      .arena > .enemy .breaktok { flex-wrap: nowrap !important; white-space: nowrap !important; }
+      .arena > .enemy .stand { margin-top: auto !important; }
+      .combat > .arena > .enemy.hassprite:is(.boss, .rank-boss, .rank-elite) .etag { padding-block: 3px !important; border-image: none !important; }
+      .arena > .enemy .etag > plq-o { display: none !important; }
+      .arena > .enemy .gtok { white-space: nowrap !important; }
+      
+      @media (max-height: 315px) {
+        .combat { padding: 2px 6px !important; gap: 1px 6px !important; }
+        .combat > .hand { height: 122px !important; }
+        .combat > .pstrip { height: 122px !important; }
+        .combat > .pstrip .nrg, .combat > .pstrip .blkbox { height: 34px !important; }
+        .combat > .ctrl > .endturn { min-height: 40px !important; }
+        .arena > .enemy.hassprite.hassprite { --esz: clamp(40px, calc((100vh - 172px) / var(--mobmax, 1)), 96px) !important; flex: 0 1 290px !important; flex-direction: row-reverse !important; align-items: stretch !important; justify-content: center !important; gap: 4px !important; }
+        .arena > .enemy.hassprite .etag { flex: 0 1 180px !important; align-self: flex-start !important; min-width: 0 !important; }
+        .arena > .enemy.hassprite .stand { margin-top: auto !important; align-self: flex-end !important; }
+        .arena:has(> .enemy ~ .enemy ~ .enemy) .etag .gtok { font-size: 10px !important; letter-spacing: 0 !important; padding-inline: 2px !important; gap: 2px !important; }
+        .arena:has(> .enemy ~ .enemy ~ .enemy) .etag .gtok > :is(img, svg, canvas, .icon) { display: none !important; }
+        
+        .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) > .enemy.hassprite.hassprite { --esz: clamp(32px, calc(46px / var(--mobmax, 1)), 46px) !important; flex: 1 1 0 !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important; gap: 0 !important; }
+        .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) > .enemy.hassprite.hassprite .etag { flex: none !important; align-self: stretch !important; }
+        .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) > .enemy.hassprite.hassprite .stand { align-self: center !important; }
+        .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag.etag .gearrow { display: none !important; }
+      }
+      
+      .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag { padding-inline: 3px !important; }
+      .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag .gearrow { flex-wrap: wrap !important; justify-content: center !important; gap: 2px !important; max-width: 100% !important; }
+      .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag .gtok { font-size: 10px !important; letter-spacing: 0 !important; padding-inline: 2px !important; gap: 2px !important; max-width: 100% !important; }
+      .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag .gtok > :is(img, svg, canvas, .icon) { display: none !important; }
+      .arena:has(> .enemy ~ .enemy ~ .enemy ~ .enemy) .etag .ename { font-size: 13px !important; }
+      
+      .combat > .arena:has(> .presences) { padding-left: 152px !important; }
+      .combat > .arena > .presences { left: 3px !important; top: 3px !important; bottom: 3px !important; right: auto !important; width: 146px !important; max-width: none !important; min-width: 0 !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 4px !important; rotate: none !important; transform: none !important; translate: none !important; scale: none !important; overflow-y: auto !important; scrollbar-width: none !important; justify-content: flex-start !important; gap: 2px !important; }
+      .combat > .arena > .presences:not(.trainer-tray) { bottom: auto !important; max-height: calc(100% - 6px) !important; padding: 9px 7px 6px !important; }
+      .combat > .arena > .trainer-tray { padding: 7px 5px 4px !important; }
+      .combat > .arena > .presences :is(.stitch-head, .pw-page-head) { padding-left: 13px !important; }
+      .trainer-tray .trainer-beast > .trainer-beast-name { display: none !important; }
+      .combat > .arena > .presences > .trainer-tray-head { padding-left: 16px !important; }
+      .combat > .arena > .trainer-tray { justify-content: space-between !important; }
+      .trainer-tray > .trainer-grid { width: 100% !important; flex: 1 1 0 !important; min-height: 0 !important; gap: 2px !important; margin: 0 !important; padding: 0 !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; }
+      .trainer-tray .trainer-beast { width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 1px !important; transform: none !important; }
+      .trainer-tray .trainer-beast.empty > small { display: none !important; }
+      .trainer-tray > .trainer-swap { width: 100% !important; min-height: 26px !important; margin: 0 !important; padding: 2px !important; }
+      .combat > .arena > .presences > .gb-tray { width: 100% !important; min-width: 0 !important; margin: auto 0 !important; padding: 4px !important; }
+      
+      .combat:has(> .ctrl > .gb-roll) { grid-template-columns: 128px minmax(0, 1fr) 148px !important; }
+      .combat > .ctrl:has(> .gb-roll) { display: grid !important; grid-template-columns: 1fr 1.3fr !important; gap: 4px !important; align-content: start !important; }
+      .combat > .ctrl:has(> .gb-roll) > .piles { grid-column: 1 / -1 !important; order: 3 !important; }
+      .combat > .ctrl:has(> .gb-roll) > :is(.endturn, .gb-roll) { width: 100% !important; min-width: 0 !important; height: 54px !important; min-height: 0 !important; padding: 4px !important; margin: 0 !important; font-size: 13px !important; line-height: 1.1 !important; white-space: normal !important; }
+      
+      .arena > .enemy .etag > .enotes.tucked:not([data-side]) > .en-tab { left: auto !important; right: -2px !important; translate: none !important; }
+      .combat > .arena:has(> .battle-feature) { padding-right: 132px !important; }
+      .combat > .arena > .battle-feature { position: absolute !important; right: 2px !important; bottom: 2px !important; width: 128px !important; margin: 0 !important; padding: 0 !important; flex: none !important; flex-direction: column !important; gap: 1px !important; }
+      .combat > .arena > .battle-feature .feature-figure { width: 58px !important; height: 58px !important; }
+      .combat > .arena > .battle-feature .feature-note { width: 100% !important; gap: 2px !important; padding: 3px 5px !important; font-size: 11px !important; line-height: 1.15 !important; }
+      .combat > .arena > .battle-feature .feature-note strong { font-size: 13px !important; }
+      
+      .combat > .pstrip .kit-actions { display: flex !important; gap: 3px !important; flex: 1 0 100% !important; order: 5 !important; }
+      .combat > .pstrip .kit-actions > .pile { flex: 1 1 0 !important; min-width: 0 !important; min-height: 34px !important; padding: 2px 4px !important; font-size: 13px !important; text-align: center !important; }
+      .combat > .pstrip .kit-actions > .menubtn { display: block !important; }
+      .combat > .pstrip > .cstat > .top-purse { order: 6 !important; }
+      
+      .combat > .pstrip .cfeat { order: 5 !important; flex: 1 1 52px !important; min-width: 0 !important; min-height: 34px !important; margin: 0 !important; padding: 2px 4px !important; justify-content: center !important; }
+      .combat > .pstrip:has(.cfeat) .kit-actions { flex: 1 1 52px !important; }
+      .combat > .pstrip .nrgbox > :not(.nrg), .combat > .pstrip .nrglab { display: none !important; }
+      .combat > .pstrip .stylebar { order: 7 !important; }
+      
+      .menuov.menu-main .menu-frame { padding: 8px 24px !important; max-height: 100vh !important; }
+      .menuov.menu-main .menu-heading { min-height: 0 !important; padding: 0 0 4px !important; }
+      .menuov.menu-main .menu-heading > div > :not(.h2) { display: none !important; }
+      .menuov .frontmenu { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      .menuov .frontmenu > .btn { min-height: 48px !important; }
+      .menuov .frontmenu > .note { grid-column: 1 / -1 !important; margin: 0 !important; }
+      .menuov .menu-nav-hint { display: none !important; }
+      
+      .event-pop.event-room { flex-direction: row !important; width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; gap: 8px !important; padding: 8px !important; }
+      .event-pop.event-room > .event-frame { flex: 0 0 34% !important; width: auto !important; height: 100% !important; max-height: none !important; margin: 0 !important; }
+      .event-sheet > .ritual-terms-scroll-hint { flex: none !important; min-height: 0 !important; padding: 2px !important; margin: 0 !important; font-size: 11px !important; line-height: 1.3 !important; }
+      .event-sheet > .event-name { font-size: 22px !important; margin-block: 0 !important; }
+      .event-pop.event-room > .event-sheet { flex: 1 1 0 !important; width: auto !important; height: 100% !important; max-height: none !important; margin: 0 !important; }
+      .scroll.event-scroll { padding: 4px 0 !important; }
+      
+      .ritual-room.event-room { margin: 0 !important; width: 100% !important; max-width: none !important; padding: 6px !important; height: 100% !important; gap: 4px !important; }
+      .ritual-room.event-room > .room-hero { display: block !important; padding: 4px 90px 4px 8px !important; min-height: 0 !important; flex: none !important; }
+      .ritual-room.event-room > .room-hero > .hero-scene { display: none !important; }
+      .ritual-room.event-room .room-intro { display: flex !important; align-items: baseline !important; gap: 12px !important; }
+      .ritual-room.event-room .room-intro > :not(h2, .lede) { display: none !important; }
+      .ritual-room.event-room .room-intro > .h2 { font-size: 20px !important; margin: 0 !important; white-space: nowrap !important; }
+      .ritual-room.event-room .room-intro > .lede { margin: 0 !important; }
+      .ritual-room.event-room .room-actions { position: absolute !important; right: 4px !important; top: 0 !important; }
+      .ritual-room.event-room .room-actions .btn { min-height: 36px !important; padding-block: 4px !important; }
+      .ritual-room.event-room > .room-main { flex: 1 1 0 !important; min-height: 0 !important; padding: 0 !important; }
+      .ritual-room.event-room .ritual-dock .btn { min-height: 42px !important; height: 42px !important; padding-block: 2px !important; }
+      .ritual-room.event-room .ritual-stage { padding: 0 !important; height: 100% !important; max-height: none !important; }
+      
+      .camp-room.camp-room { --camp-h: min(calc(100vh - 62px), calc(61vw / 1.7768)) !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; grid-template-rows: auto 1fr !important; gap: 6px 14px !important; width: 100% !important; max-width: none !important; height: 100% !important; }
+      .camp-room > .camp-head { grid-area: 1 / 1 !important; width: auto !important; }
+      .camp-room > .camp-foot { grid-area: 2 / 1 !important; width: auto !important; align-self: start !important; }
+      .camp-room > .camp-scene { grid-area: 1 / 2 / 3 / 3 !important; }
+      
+      .scroll:has(> .workroom:is(.shop-room, .smithy, .still-works)):not(.x) { overflow: hidden !important; }
+      .shop-room.market.market { height: calc(100vh - 58px) !important; }
+      .shop-room.market > .shop-main { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; gap: 8px !important; height: 100% !important; }
+      :is(.shop-room.market .shop-scene, .smithy .forge-workzone, .still-works.still-works .forge-workzone) { height: 0 !important; min-height: 0 !important; flex: none !important; border: 0 !important; padding: 0 !important; overflow: hidden !important; }
+      .shop-room.market .shop-stage-col { display: flex !important; flex-direction: column !important; min-height: 0 !important; height: 100% !important; }
+      .shop-room.market .shop-bargains { flex: none !important; }
+      .shop-room.market .shop-bargains .forge-station { min-height: 44px !important; height: 44px !important; padding-block: 2px !important; }
+      .shop-room.market .market-tray { flex: 1 1 0 !important; min-height: 0 !important; height: auto !important; max-height: none !important; overflow-y: auto !important; }
+      .shop-room.market .shop-ledger { min-height: 0 !important; height: 100% !important; max-height: none !important; overflow-y: auto !important; margin: 0 !important; }
+      
+      .spoils-room > .battle-spoils-head { display: flex !important; justify-content: center !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; height: 34px !important; overflow: hidden !important; }
+      .spoils-room > .battle-spoils-head > :not(.battle-spoils-heading) { display: none !important; }
+      .spoils-room .battle-spoils-heading { padding: 0 !important; margin: 0 !important; border: 0 !important; background: none !important; }
+      .spoils-room .battle-spoils-heading > :not(h2) { display: none !important; }
+      .spoils-room .battle-spoils-heading > h2 { font-size: 24px !important; line-height: 34px !important; margin: 0 !important; }
+      .spoils-room.lantern-spoils { padding-block: 2px !important; gap: 4px !important; grid-template-rows: auto auto auto !important; }
+      .spoils-room .lantern-loot-dock { padding: 4px 0 !important; min-height: 0 !important; align-items: center !important; }
+      .spoils-room .lantern-pack-target :is(small, .lantern-pack-hint) { display: none !important; }
+      
+      .spoils-room .lantern-inspector .ritual-dock { grid-template-columns: 1fr 1.35fr 1fr !important; gap: 5px !important; padding: 5px 0 6px !important; margin: 0 !important; order: 9 !important; bottom: 0 !important; }
+      .spoils-room .lantern-inspector .ritual-dock .btn { min-height: 42px !important; height: auto !important; padding: 2px 3px !important; font-size: 13px !important; line-height: 1.1 !important; }
+      .spoils-room .lantern-inspector .spoil-headrow > .ritual-label { display: none !important; }
+      .spoils-room .lantern-inspector .ritual-terms { padding-bottom: 0 !important; }
+      .spoils-room .lantern-loot-actions { flex-wrap: nowrap !important; }
+      .spoils-room .lantern-loot-actions .btn { white-space: nowrap !important; }
+      .spoils-room .lantern-pack-dock { display: flex !important; align-items: center !important; justify-content: flex-end !important; gap: 8px !important; }
+      .spoils-room .lantern-pack-target { height: 44px !important; min-height: 0 !important; padding-block: 2px !important; }
+      .spoils-room .lantern-pack-target > :is(img, svg, .icon, canvas) { height: 36px !important; width: 36px !important; }
+      
+      .mind-folio .folio-book { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) !important; padding: 8px !important; }
+      .mind-folio .folio-page { grid-area: 1 / 1 !important; height: auto !important; max-height: none !important; }
+      .mind-folio .folio-page.right { grid-area: 1 / 2 !important; }
+      .mind-folio .folio-book { grid-template-rows: auto !important; height: auto !important; flex: none !important; max-height: none !important; }
+      .mind-folio :is(.folio-offers, .folio-entries) { height: auto !important; max-height: none !important; overflow: visible !important; }
+      .mind-folio.mind-folio { flex: none !important; width: 100% !important; height: auto !important; min-height: 100% !important; grid-template-rows: auto auto auto !important; }
+      .scroll.folio-scroll { overflow-y: auto !important; }
+      .mind-folio .folio-page { padding: 8px 12px !important; }
+      .mind-folio .folio-entries { grid-auto-rows: auto !important; grid-template-rows: none !important; }
+      .mind-folio .folio-entry.is-blank { height: 34px !important; min-height: 0 !important; }
+      .mind-folio .folio-hints { display: none !important; }
+      .mind-folio .folio-dock { position: sticky !important; bottom: 0 !important; z-index: 5 !important; background: #17100a !important; padding: 4px 8px !important; }
+      
+      .packin > .pack-top { position: absolute !important; right: 6px !important; top: 6px !important; left: auto !important; width: auto !important; height: 44px !important; min-height: 0 !important; padding: 0 !important; z-index: 3 !important; background: none !important; border: 0 !important; }
+      .packin > .pack-top > .pack-brand { display: none !important; }
+      .packin > .pack-tabs { width: calc(100% - 206px) !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .packin > .pack-tabs > .pile { padding-inline: 2px !important; }
+      .packin .pack-mobile-switch .btn, .packin .pack-mobile-switch button { justify-content: center !important; text-align: center !important; min-height: 34px !important; height: 34px !important; }
+      
+      .workroom:is(.smithy, .still-works).workroom { height: calc(100vh - 58px) !important; }
+      .workroom:is(.smithy, .still-works) > .room-main.room-main.room-main { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; height: 100% !important; gap: 6px !important; overflow: hidden !important; }
+      .smithy > .room-main.room-main.room-main { grid-template-rows: auto minmax(0, 1fr) !important; }
+      .smithy.smithy .smith-tools.smith-tools { grid-area: 1 / 1 !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+      .smithy.smithy .smith-tools > .forge-station.forge-station:nth-child(n) { grid-column: auto !important; grid-row: auto !important; }
+      .smithy .smith-tools > .forge-station { height: 48px !important; min-height: 0 !important; padding: 2px !important; gap: 0 !important; font-size: 11px !important; }
+      .smithy .smith-tools > .forge-station small { display: none !important; }
+      .smithy .smith-tools > .forge-station :is(img, svg, .icon) { width: 26px !important; height: 26px !important; }
+      .smithy .smith-actions { grid-area: 1 / 2 !important; }
+      .smithy .forge-workshop-scene { grid-area: 2 / 1 !important; display: flex !important; flex-direction: column !important; min-height: 0 !important; height: 100% !important; }
+      .smithy .smith-rack { flex: 1 1 0 !important; min-height: 0 !important; }
+      .smithy .smith-rack > .forge-scene-rail { max-height: 100% !important; height: 100% !important; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)) !important; }
+      .smithy .forge-ledger .forge-commit { padding: 3px 9px 4px !important; gap: 2px !important; }
+      .smithy .forge-ledger .forge-commit .btn { min-height: 42px !important; padding-block: 2px !important; font-size: 14px !important; }
+      .smithy .forge-ledger:has(.forge-returns) { display: block !important; }
+      .smithy .forge-ledger:has(.forge-returns) > .forge-detail-copy { height: auto !important; max-height: none !important; overflow: visible !important; }
+      .smithy .forge-ledger:not(:has(.forge-part-return)) .forge-trade-commit { display: none !important; }
+      .smithy .forge-ledger .forge-returns > .forge-trade-choices { max-height: none !important; overflow: visible !important; }
+      .smithy .forge-ledger .forge-returns > .forge-target-scroll-hint { display: none !important; }
+      .smithy .forge-ledger:has(.forge-returns) > .forge-trade-commit { position: static !important; }
+      .workroom:is(.smithy, .still-works) .forge-workshop-detail { min-height: 0 !important; height: 100% !important; max-height: none !important; overflow-y: auto !important; }
+      .smithy .forge-workshop-detail { grid-area: 2 / 2 !important; }
+      .still-works > .room-main.room-main.room-main { grid-template-rows: auto auto minmax(0, 1fr) !important; }
+      .still-works.still-works .still-lab.still-lab.still-lab > .still-head { grid-area: 1 / 1 / 2 / 3 !important; display: flex !important; align-items: center !important; gap: 14px !important; padding: 2px 8px !important; }
+      .still-works .still-lab.still-lab .still-head > .still-title { display: contents !important; }
+      .still-works .still-lab.still-lab .still-head .room-actions { order: 3 !important; margin-left: auto !important; }
+      .still-works .still-lab.still-lab .still-head > .still-stock { order: 2 !important; border: 0 !important; gap: 16px !important; padding: 0 !important; margin: 0 !important; }
+      .still-works.still-works .still-lab.still-lab.still-lab > .still-stations { grid-area: 2 / 1 !important; }
+      .still-works .still-lab.still-lab .still-stations > .forge-station { height: 58px !important; min-height: 0 !important; padding: 2px !important; gap: 0 !important; }
+      .still-works .still-stations > .forge-station :is(img, svg, .icon, i) { width: 20px !important; height: 20px !important; }
+      .still-works.still-works .still-lab.still-lab.still-lab > .forge-workshop-scene { grid-area: 3 / 1 !important; display: grid !important; grid-template-rows: 0 minmax(0, 1fr) !important; gap: 0 !important; min-height: 0 !important; height: 100% !important; }
+      .still-works .forge-workshop-scene > .forge-scene-rail { flex: 1 1 0 !important; min-height: 0 !important; max-height: none !important; overflow-y: auto !important; }
+      .still-works.still-works .still-lab.still-lab.still-lab > .forge-workshop-detail { grid-area: 2 / 2 / 4 / 3 !important; }
+      
+      .gate-full .home-menu-content > .hearth-gateview.home-menu-panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important; grid-template-rows: auto auto minmax(0, 1fr) !important; height: 100vh !important; min-height: 0 !important; gap: 4px 10px !important; padding-block: 4px !important; }
+      .gate-full .gate-head { grid-column: 1 / -1 !important; flex-wrap: nowrap !important; }
+      .gate-full .gate-head .hearth-sow { flex: 1 1 0 !important; width: auto !important; order: 0 !important; }
+      .gate-full .gate-head > .gate-title { order: -1 !important; }
+      .gate-full .gate-terms { grid-area: 2 / 2 !important; min-height: 0 !important; flex-wrap: wrap !important; }
+      .gate-full .gate-ring { grid-area: 2 / 1 / 4 / 2 !important; height: 100% !important; }
+      .gate-full .gate-band.gate-band { flex-direction: column !important; padding: 8px 12px !important; gap: 6px !important; }
+      .gate-full .gate-band > .gate-band-what { overflow: visible !important; max-height: none !important; flex: none !important; }
+      .gate-full .gate-band { grid-area: 3 / 2 !important; min-height: 0 !important; overflow-y: auto !important; }
+      .gate-full .gate-band-go { display: contents !important; }
+      .gate-full .gate-band > .gate-band-who { order: 0 !important; }
+      .gate-full .gate-band .gate-go { flex: none !important; min-height: 46px !important; order: 1 !important; }
+      .gate-full .gate-band > .gate-band-what { order: 2 !important; }
+      .gate-full .gate-band .gate-next { order: 3 !important; }
+      .gate-full .gate-terms > .btn { flex: 1 1 auto !important; min-height: 38px !important; }
+      .camp-spot-label b { font-size: 13px !important; }
+      .camp-spot-label { padding-inline: 6px !important; }
+      .camp-fountain .camp-spot-label { left: auto !important; right: 6px !important; transform: none !important; }
+      
+      .pileov .menu-heading { min-height: 0 !important; padding: 4px 12px !important; flex: none !important; }
+      .pileov .menu-heading > div > :not(.h2) { display: none !important; }
+      .pileov .menu-heading .btn { min-height: 38px !important; }
+      .pileov .tabs { flex: none !important; }
+      .pileov .tabs .tab { height: 36px !important; min-height: 0 !important; padding-block: 2px !important; }
+      .pileov .pack-deck-grid { flex: none !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+      .pileov .note { flex: none !important; position: static !important; }
+      
+      .smithy .smith-materials { display: none !important; }
+      .shop-room.market .shop-ledger { grid-template-rows: auto auto minmax(0, 1fr) auto !important; }
+      .shop-room.market .market-actions { min-height: 0 !important; padding: 3px !important; }
+      .shop-room.market .market-actions .btn { min-height: 38px !important; height: 38px !important; }
+      .shop-room.market .market-purse { min-height: 0 !important; height: 26px !important; padding-block: 0 !important; }
+      .shop-room.market .shop-ledger-body { min-height: 0 !important; overflow-y: auto !important; }
+      .shop-room.market .shop-display { padding: 0 !important; }
+      .shop-room.market .shop-commit { min-height: 0 !important; padding: 3px 9px !important; gap: 2px !important; }
+      .shop-room.market .shop-commit .btn { min-height: 42px !important; padding-block: 2px !important; }
+      
+      .home-stash .stash-slots > .stash-slot { grid-template: none / auto auto !important; justify-content: center !important; align-items: center !important; gap: 5px !important; height: 32px !important; min-height: 0 !important; padding: 0 2px !important; font-size: 12px !important; }
+      .home-stash .home-stash-column { gap: 4px !important; }
+      .home-stash .home-stash-split { gap: 8px !important; }
+      .gate-full .gate-kit-name > :not(b) { display: none !important; }
+      @media (max-height: 350px) { .gate-full .gate-intro p { display: none !important; } }
+      
+      @media (max-height: 315px) {
+        & > .top.top { min-height: 32px !important; height: 32px !important; padding: 0 0 2px !important; }
+        & > .top.top > .iconbtn { height: 32px !important; min-height: 0 !important; padding-block: 0 !important; }
+        & > .scroll.scroll:not(:has(> .crawl)) { padding-top: 2px !important; }
+        .workroom.workroom:is(.smithy, .still-works, .shop-room) { height: calc(100vh - 42px) !important; }
+        .crawl.phone .locplate > .note { display: none !important; }
+        .crawl.phone .locplate > p.dim { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; }
+        .crawl.phone .aheadplate p.dim { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 1 !important; overflow: hidden !important; }
+        .shop-room.market.market .shop-bargains { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 3px !important; padding: 3px !important; }
+        .shop-room.market.market .shop-bargains .forge-station { display: flex !important; align-items: center !important; justify-content: center !important; height: 40px !important; min-height: 0 !important; padding: 2px !important; text-align: center !important; }
+        .shop-room.market.market .shop-bargains .forge-station > :is(svg, small) { display: none !important; }
+        .shop-room.market.market .shop-bargains .forge-station > b { font-size: 12px !important; line-height: 1.1 !important; white-space: normal !important; }
+        .shop-room.market.market .shop-ledger { display: flex !important; flex-direction: column !important; overflow-y: auto !important; }
+        .shop-room.market.market .shop-ledger > :is(.market-purse, .shop-more, .stall-more) { display: none !important; }
+        .shop-room.market.market .shop-ledger > .shop-ledger-body { flex: 1 0 auto !important; height: auto !important; max-height: none !important; overflow: visible !important; padding-top: 4px !important; }
+        .shop-room.market.market .shop-ledger > .market-actions { flex: none !important; position: static !important; }
+        .shop-room.market.market .shop-ledger > .shop-commit { flex: none !important; position: sticky !important; bottom: 0 !important; z-index: 3 !important; }
+        .shop-room.market.market .shop-ledger > .shop-commit > :not(.btn, :has(.btn)) { display: none !important; }
+        .event-pop.event-room.event-room { padding: 2px !important; gap: 6px !important; }
+        .event-pop.event-room > .event-sheet.event-sheet { padding: 6px 12px !important; }
+        .event-pop.event-room > .event-sheet > :is(.event-kicker, .ritual-terms-scroll-hint) { display: none !important; }
+        .event-pop.event-room .event-choices { gap: 4px !important; margin-top: 4px !important; }
+        .event-pop.event-room .event-choice.event-choice { min-height: 44px !important; padding-block: 3px !important; }
+        .ritual-room.event-room.event-room { padding: 2px !important; }
+        .ritual-room.event-room .room-intro > .lede { display: none !important; }
+        .ritual-room.event-room .ritual-terms > :is(.ritual-label, .ritual-term-block > small), .ritual-room.event-room .ritual-terms-scroll-hint { display: none !important; }
+        .ritual-room.event-room .ritual-terms > h3 { font-size: 18px !important; line-height: 1.1 !important; margin: 0 !important; }
+        .ritual-room.event-room .ritual-rail > .ritual-label { display: none !important; }
+        .spoils-room.spoils-room > .battle-spoils-head { display: none !important; }
+        .spoils-room.lantern-spoils.lantern-spoils { grid-template-rows: auto auto !important; }
+        .spoils-room .lantern-stage.lantern-stage { min-height: 0 !important; padding-top: 0 !important; }
+        .spoils-room .lantern-find.lantern-find { height: auto !important; min-height: 0 !important; padding-block: 0 !important; }
+        .spoils-room .lantern-find > .lantern-find-art { width: 56px !important; height: 56px !important; }
+        .spoils-room .lantern-stage--sealed.lantern-stage--sealed { height: 176px !important; }
+        .smithy.smithy .smith-tools > .forge-station { height: 34px !important; font-size: 11px !important; line-height: 1.05 !important; }
+        .smithy.smithy .smith-tools > .forge-station b { font-size: 11px !important; line-height: 1.05 !important; }
+        .smithy.smithy .smith-actions .btn { min-height: 34px !important; height: 34px !important; padding-block: 0 !important; }
+        .smithy.smithy .smith-rack > .forge-scene-rail { grid-template-columns: minmax(0, 1fr) !important; grid-auto-rows: auto !important; }
+        .smithy.smithy .forge-scene-rail > .forge-rail-group { display: none !important; }
+        .smithy.smithy .smith-service { display: none !important; }
+        .smithy.smithy .forge-ledger .ritual-terms-content > h3 { font-size: 20px !important; line-height: 1.1 !important; margin: 2px 0 4px !important; }
+        .smithy.smithy .forge-ledger .gtags { margin: 0 !important; }
+        .mind-folio.mind-folio > .folio-head { display: none !important; }
+        .mind-folio.mind-folio .folio-book { padding: 4px !important; }
+        .mind-folio.mind-folio .folio-page { padding: 4px 10px !important; }
+        .mind-folio.mind-folio .folio-page-head > i { display: none !important; }
+        .mind-folio.mind-folio .folio-dock .btn { min-height: 36px !important; }
+        .floormapov .floormap-frame > .floormap-foot { display: none !important; }
+        .ov.floormapov.floormapov { padding: 4px !important; grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important; }
+        .floormapov .floormap-frame.floormap-frame { padding: 6px 12px !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; height: 100% !important; max-height: 100% !important; grid-template-rows: auto minmax(0, 1fr) !important; box-sizing: border-box !important; }
+        .floormapov .floormap-body .floormap-sheet.floormap-sheet { height: calc(100vh - 88px) !important; padding: 6px !important; }
+        .floormapov .floormap-near .miniplate { padding-block: 6px !important; }
+        .floormapov .floormap-near .miniplate svg { height: calc(100vh - 118px) !important; max-height: none !important; }
+        .floormapov .floormap-kicker { display: none !important; }
+        .floormapov .floormap-close { min-height: 36px !important; height: 36px !important; padding-block: 0 !important; }
+        .packin.packin > .pack-tabs { padding: 0 !important; }
+        .packin.packin > .pack-tabs > .pile { height: 36px !important; min-height: 0 !important; }
+        .packin.packin > .pack-top { height: 36px !important; top: 2px !important; }
+        .packin.packin > .pack-top > .btn { height: 34px !important; min-height: 0 !important; }
+        .packin.packin .pack-mobile-switch.pack-mobile-switch > .pile { height: 30px !important; min-height: 0 !important; padding-block: 0 !important; }
+        .packin.packin .pack-selection > .room-section-head { display: none !important; }
+        .menuov.menu-quit .menu-frame.menu-frame { padding: 6px 28px 12px !important; max-height: 100vh !important; }
+        .menuov.menu-quit .menu-heading { min-height: 0 !important; padding: 0 !important; }
+        .menuov.menu-quit .menu-kicker { display: none !important; }
+        .menuov .menu-frame > .lede { margin-block: 4px !important; }
+        .home-collection-frame > .home-collection-heading { min-height: 0 !important; padding-block: 0 !important; }
+        .home-collection-frame > .home-collection-heading .menu-kicker { display: none !important; }
+        .home-collection-frame > .home-collection-heading > .btn { min-height: 38px !important; height: 38px !important; }
+        .home-collection-frame.home-menu-panel:has(> .home-collection-heading) { padding-block: 10px !important; }
+        .home-collection-frame > .home-collection-intro { margin: 0 !important; }
+        .home-stash .home-stash-column { overflow-y: auto !important; }
+        .home-stash .home-stash-column > * { flex: none !important; }
+        .home-stash .home-stash-column > .home-stash-content { height: auto !important; overflow: visible !important; }
+      }
+      
+    }
+  }
+}
+
+@media (max-width: 600px), (max-width: 1099px) and (max-height: 500px) {
+  html.painted .combat .ckit .menubtn { display: block; }
+}
