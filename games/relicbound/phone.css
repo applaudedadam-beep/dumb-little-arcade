@@ -226,6 +226,11 @@
       @media (max-height: 315px) {
         .combat { padding: 2px 6px !important; gap: 1px 6px !important; }
         .combat > .hand { height: 122px !important; }
+        
+        .combat > .arena > .boss-signature.boss-signature { left: 4px !important; right: 4px !important; bottom: 0 !important; gap: 0 10px !important; padding: 2px 6px 3px !important; }
+        .boss-signature.boss-signature b { font-size: 17px !important; }
+        .boss-signature.boss-signature small { font-size: 10px !important; }
+        .boss-signature.boss-signature em { font-size: 13px !important; line-height: 1.2 !important; max-width: none !important; }
         .combat > .pstrip { height: 122px !important; gap: 3px !important; }
         .combat > .pstrip .nrg { width: 34px !important; }
         .combat > .pstrip :is(.nrg, .blkbox) { height: 34px !important; }
@@ -610,6 +615,8 @@
       .gate-full .gate-kit-name > :not(b) { display: none !important; }
       @media (max-height: 350px) { .gate-full .gate-intro p { display: none !important; } }
       
+      
+      .khint.khint { display: none !important; }
       
       &:has(> .top) { max-width: none !important; }
       
